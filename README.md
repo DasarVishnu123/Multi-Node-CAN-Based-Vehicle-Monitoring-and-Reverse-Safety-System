@@ -63,22 +63,22 @@ All three nodes interface with the shared differential CAN bus (`CANH` and `CANL
                  (P0.1)        (P0.3)       (P0.7)
                     │             │            │
                     ▼             ▼            ▼
-   [DS18B20] ──► [       MAIN NODE (LPC2129)      ] ──► [ Character LCD (P0.8–P0.18) ]
-    (P0.19)      [  MCP2551 CAN Transceiver (CC)  ] ──► [ Buzzer / LED (P0.20) ]
-                                 ▲
-                                 │
-     CANH ───────────────────────┴─────────────────────────────── CANH  [RT: 120 Ω]
-     CANL ───────────────────────┬─────────────────────────────── CANL  [RT: 120 Ω]
-                                 │                 │
-                                 ▼                 ▼
-                 [ INDICATOR NODE (LPC2129)  ]   [ REVERSE ALERT NODE (LPC2129) ]
-                 [  MCP2551 Transceiver (CC) ]   [  MCP2551 Transceiver (CC)    ]
-                                 │                               │
-                                 ▼                               ▼
-                 [ 8-LED Indicator Array     ]   [ HC-SR05 Ultrasonic Sensor    ]
-                 [      (P0.0 – P0.7)        ]   [  Trig: P0.20 | Echo: P0.19   ]
-
----
+     [DS18B20] ──► [       MAIN NODE (LPC2129)      ] ──► [ Character LCD (P0.8–P0.18) ]
+      (P0.19)      [  MCP2551 CAN Transceiver (CC)  ] ──► [ Buzzer / LED (P0.20) ]
+                                   ▲
+                                   │
+       CANH ───────────────────────┴─────────────────────────────── CANH  [RT: 120 Ω]
+       CANL ───────────────────────┬─────────────────────────────── CANL  [RT: 120 Ω]
+                                   │                 │
+                                   ▼                 ▼
+                   [ INDICATOR NODE (LPC2129)  ]   [ REVERSE ALERT NODE (LPC2129) ]
+                   [  MCP2551 Transceiver (CC) ]   [  MCP2551 Transceiver (CC)    ]
+                                   │                               │
+                                   ▼                               ▼
+                   [ 8-LED Indicator Array     ]   [ HC-SR05 Ultrasonic Sensor    ]
+                   [      (P0.0 – P0.7)        ]   [  Trig: P0.20 | Echo: P0.19   ]
+  
+  ---
 
 ## Node Explanations & Functional Breakdown
 
@@ -230,27 +230,27 @@ $$\text{Distance (cm)} = \frac{\text{Echo Pulse Width }(\mu\text{s})}{58}$$
 
 ## System Operating Sequence
 
-[ Power ON ] ──► [ Init GPIO, VIC Interrupts, LCD, Sensors & CAN1 (125 kbps) ]
-                        │
-                        ▼
-┌─────────────────► [ MAIN LOOP ] ◄────────────────────────────────────────┐
-│                                                                          │
-│  [Main Node — main_node.c]                                               │
-│  ├── 1. Read DS18B20 temperature ──► Display "ENG TEMP:XX.X°C" (Line 1)  │
-│  ├── 2. Toggle blink & display indicator arrows + status (Line 2)        │
-│  ├── 3. Check tx_flag from EINT0/1/2 ──► Transmit CAN 0x101 or 0x102     │
-│  ├── 4. Poll CAN1 Rx buffer for ID 0x201 (distance & reverse_alert)      │
-│  └── 5. Update Line 3 (MODE) & Line 4 (DIST + ALERT/SAFE + Buzzer)       │
-│                                                                          │
-│  [Indicator Node — indicator_node.c]                                     │
-│  └── Poll CAN ID 0x101 ──► Execute 'L' (0→7), 'R' (7→0), or 'S' (OFF)    │
-│                                                                          │
-│  [Reverse Alert Node — reverse_node.c]                                   │
-│  └── Poll CAN ID 0x102 ──► If mode == 1:                                 │
-│        └── Average 3 HC-SR05 readings ──► Transmit CAN 0x201             │
-└──────────────────────────────────────────────────────────────────────────┘
-
----
+    [ Power ON ] ──► [ Init GPIO, VIC Interrupts, LCD, Sensors & CAN1 (125 kbps) ]
+                            │
+                            ▼
+    ┌─────────────────► [ MAIN LOOP ] ◄────────────────────────────────────────┐
+    │                                                                          │
+    │  [Main Node — main_node.c]                                               │
+    │  ├── 1. Read DS18B20 temperature ──► Display "ENG TEMP:XX.X°C" (Line 1)  │
+    │  ├── 2. Toggle blink & display indicator arrows + status (Line 2)        │
+    │  ├── 3. Check tx_flag from EINT0/1/2 ──► Transmit CAN 0x101 or 0x102     │
+    │  ├── 4. Poll CAN1 Rx buffer for ID 0x201 (distance & reverse_alert)      │
+    │  └── 5. Update Line 3 (MODE) & Line 4 (DIST + ALERT/SAFE + Buzzer)       │
+    │                                                                          │
+    │  [Indicator Node — indicator_node.c]                                     │
+    │  └── Poll CAN ID 0x101 ──► Execute 'L' (0→7), 'R' (7→0), or 'S' (OFF)    │
+    │                                                                          │
+    │  [Reverse Alert Node — reverse_node.c]                                   │
+    │  └── Poll CAN ID 0x102 ──► If mode == 1:                                 │
+    │        └── Average 3 HC-SR05 readings ──► Transmit CAN 0x201             │
+    └──────────────────────────────────────────────────────────────────────────┘
+  
+  ---
 
 ## Step-by-Step Implementation Sequence
 
