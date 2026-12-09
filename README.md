@@ -2,7 +2,7 @@
 
 A three-node embedded systems prototype demonstrating vehicle-status monitoring and driver alerts using the Controller Area Network (CAN) protocol on the **NXP LPC2129 (ARM7 TDMI)** microcontroller. The system combines engine-temperature measurement, interrupt-driven directional indicators, forward/reverse mode selection, and ultrasonic reverse-obstacle detection.
 
-> **Project Scope:** This is an educational embedded systems prototype, not production automotive safety equipment.
+> **Project Scope:** This is an educational embedded systems prototype, not production automotive safety equipment. It is not automotive-certified or safety-validated software.
 
 ---
 
@@ -16,40 +16,41 @@ A three-node embedded systems prototype demonstrating vehicle-status monitoring 
   - [Node 3: Reverse Alert Node](#node-3--reverse-alert-node)
 - [Hardware and Software Requirements](#hardware-and-software-requirements)
 - [Pin Connections](#pin-connections)
-- [Sensor Operation & Math](#sensor-operation)
-- [CAN Communication Protocol](#can-communication)
+- [Sensor Operation](#sensor-operation)
+- [CAN Communication](#can-communication)
 - [Operating Sequence](#operating-sequence)
+- [Implementation Sequence](#implementation-sequence)
 - [Repository Files](#repository-files)
-- [Build and Flash Guide](#build-and-flash)
+- [Build and Flash Guide](#build-and-flash-guide)
 - [Testing Checklist](#testing-checklist)
-- [Limitations & Safety Notes](#limitations-and-safety-notes)
+- [Limitations & Safety Notes](#limitations--safety-notes)
 - [Future Improvements](#future-improvements)
 
 ---
 
 ## Project Overview
 
-This project develops a **Multi-Node CAN-Based Vehicle Monitoring and Reverse Safety System** using three **LPC2129** microcontroller nodes connected over a shared CAN bus network:
-1. **Main Node (Central Control):** Monitors engine temperature via a DS18B20 1-Wire digital sensor, displays telemetry on a 16x4/20x4 character LCD, handles external interrupt switches for turn signals and drive mode, and drives an active-low buzzer/LED hazard warning.
-2. **Indicator Node (Turn Signals):** Receives CAN commands (`0x101`) to display left/right sequential scrolling indicator patterns on an 8-LED array.
+This project develops a **Multi-Node CAN-Based Vehicle Monitoring and Reverse Safety System** using three **NXP LPC2129** microcontroller nodes connected over a shared CAN bus network:
+1. **Main Node (Central Control):** Monitors engine temperature via a DS18B20 1-Wire digital sensor, displays real-time status on a character LCD, handles external interrupt switches for turn signals and drive mode, and drives an active-low buzzer/LED hazard warning.
+2. **Indicator Node (Turn Signals):** Listens for CAN indicator commands (`0x101`) and runs an 8-LED left/right sequential scrolling animation.
 3. **Reverse Alert Node (Obstacle Detection):** Uses an HC-SR05 ultrasonic sensor to measure rear obstacle distance during reverse mode and broadcasts distance and proximity alert flags (`0x201`) over the CAN bus.
 
 ---
 
 ## Features
-- **Central Telemetry Display:** Real-time engine temperature monitoring via DS18B20 1-Wire sensor and local LCD with custom indicator symbols stored in CGRAM.
+- **Central Telemetry Display:** Real-time engine temperature monitoring via DS18B20 1-Wire sensor and local character LCD with custom indicator symbols stored in CGRAM.
 - **Interrupt-Driven Controls:** Falling-edge external interrupts (`EINT0`, `EINT1`, `EINT2`) for Mode selection, Left Indicator, and Right Indicator switches.
-- **Directional Indicator Animations:** 8-LED sequential scrolling (Right-to-Left for Left Turn; Left-to-Right for Right Turn) driven via active-low GPIO outputs.
-- **Ultrasonic Obstacle Sensing:** Timer0-based time-of-flight distance calculation with 3-sample averaging and a 20 cm proximity alert threshold.
-- **CAN Bus Communication:** High-speed, noise-immune differential CAN communication using MCP2551 transceivers operating at **125 kbps** (`60 MHz` PCLK).
-- **Multi-Level Warnings:** Visual LCD alert status and audible buzzer warning when an obstacle is detected closer than 20 cm while in reverse mode.
+- **Directional Indicator Animations:** 8-LED sequential scrolling (`P0.0` to `P0.7` for Left Turn; `P0.7` to `P0.0` for Right Turn) driven via active-low GPIO outputs.
+- **Ultrasonic Obstacle Sensing:** `Timer0`-based time-of-flight distance calculation with 3-sample averaging and a `20 cm` proximity alert threshold.
+- **CAN Bus Communication:** Differential CAN communication using MCP2551 transceivers operating at **125 kbps** (`60 MHz` `PCLK`).
+- **Multi-Level Warnings:** Visual LCD `ALERT` status and audible active-low buzzer warning when an obstacle is detected closer than `20 cm` while in reverse mode.
 
 ---
 
 ## System Architecture
 
 ### Complete System Block Diagram
-The three LPC2129 nodes communicate over a shared differential CAN bus (`CANH` / `CANL`) terminated at both physical ends with $120\ \Omega$ resistors ($R_T$).
+The three LPC2129 nodes communicate over a shared differential CAN bus (`CANH` / `CANL`) terminated at both physical ends with 120 Ω resistors ($R_T$).
 
 ![Complete System Block Diagram](Block__diagram.png)
 
