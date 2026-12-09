@@ -77,3 +77,4 @@ All three nodes interface with the shared differential CAN bus (`CANH` and `CANL
                                  ▼                               ▼
                  [ 8-LED Indicator Array     ]   [ HC-SR05 Ultrasonic Sensor    ]
                  [      (P0.0 – P0.7)        ]   [  Trig: P0.20 | Echo: P0.19   ]
+...
