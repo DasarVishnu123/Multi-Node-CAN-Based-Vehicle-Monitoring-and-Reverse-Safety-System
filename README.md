@@ -85,7 +85,7 @@ All three nodes interface with the shared differential CAN bus (`CANH` and `CANL
 ### Node 1 — Main Node
 **Role:** Central Control & Monitoring Unit (`main_node.c`, `interrupt.c`, `ds18b20.c`, `lcd.c`, `buzzer.c`)
 
-![Main Node Explanation Diagram](main_node.png)
+![Main Node Explanation Diagram](main node.png)
 
 #### Hardware Interfaces & Functional Explanation
 1. **Input Acquisition:**
