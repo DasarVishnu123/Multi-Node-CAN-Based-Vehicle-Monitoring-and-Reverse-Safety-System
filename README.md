@@ -54,7 +54,7 @@ The architecture consists of three independent **NXP LPC2129** microcontroller n
 ### Complete System Block Diagram
 All three nodes interface with the shared differential CAN bus (`CANH` and `CANL`) through MCP2551 CAN transceivers, with 120 Ω termination resistors ($R_T$) placed at both physical ends of the bus.
 
-![Complete System Block Diagram](Block__diagram.png)
+![Complete System Block Diagram](block diagram.png)
 
 ### High-Level Signal Topology
 
@@ -85,7 +85,7 @@ All three nodes interface with the shared differential CAN bus (`CANH` and `CANL
 ### Node 1 — Main Node
 **Role:** Central Control & Monitoring Unit (`main_node.c`, `interrupt.c`, `ds18b20.c`, `lcd.c`, `buzzer.c`)
 
-![Main Node Explanation Diagram](MAIN_NODE.png)
+![Main Node Explanation Diagram](main_node.png)
 
 #### Hardware Interfaces & Functional Explanation
 1. **Input Acquisition:**
@@ -125,7 +125,7 @@ All three nodes interface with the shared differential CAN bus (`CANH` and `CANL
 ### Node 3 — Reverse Alert Node
 **Role:** Obstacle Detection & Distance Warning Unit (`reverse_node.c`, `ultrasonic.c`)
 
-![Reverse Alert Node Explanation Diagram](REVESE_NODE.png)
+![Reverse Alert Node Explanation Diagram](revers node.png)
 
 #### Hardware Interfaces & Functional Explanation
 1. **Mode-Gated Activation:**
