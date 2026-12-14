@@ -54,7 +54,7 @@ The architecture consists of three independent **NXP LPC2129** microcontroller n
 ### Complete System Block Diagram
 All three nodes interface with the shared differential CAN bus (`CANH` and `CANL`) through MCP2551 CAN transceivers, with 120 Ω termination resistors ($R_T$) placed at both physical ends of the bus.
 
-![Complete System Block Diagram](blocck___diagram.png)
+![Complete System Block Diagram](blocck__diagram.png)
 
 ### High-Level Signal Topology
 
